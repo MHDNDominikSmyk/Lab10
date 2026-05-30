@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block title %}Panel zarządzania ofertą{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-md-3 col-lg-2 sidebar py-3">
+      <h6 class="text-muted text-uppercase px-3 mb-3" style="font-size:.75rem;letter-spacing:.08em;">Menu</h6>
+      <nav class="nav flex-column px-2">
+        <a class="nav-link active" href="/offer-mng/"><i class="bi bi-house-fill me-2"></i>Panel główny</a>
+        <a class="nav-link" href="/offer-mng/categ-lst"><i class="bi bi-tags-fill me-2"></i>Lista kategorii</a>
+        <a class="nav-link" href="/offer-mng/course-lst"><i class="bi bi-journal-text me-2"></i>Lista szkoleń</a>
+        <hr class="text-muted">
+        <a class="nav-link" href="/offer-mng/categ-add"><i class="bi bi-plus-circle me-2"></i>Dodaj kategorię</a>
+        <a class="nav-link" href="/offer-mng/course-add"><i class="bi bi-plus-circle-fill me-2"></i>Dodaj szkolenie</a>
+      </nav>
+    </div>
+    <div class="col-md-9 col-lg-10 content-area">
+      <h2 class="mb-4"><i class="bi bi-speedometer2 me-2"></i>Panel zarządzania ofertą</h2>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3">
+          <div class="card text-center p-4">
+            <i class="bi bi-tags-fill text-primary" style="font-size:2.5rem;"></i>
+            <h5 class="mt-3">Kategorie</h5>
+            <p class="text-muted small">Zarządzaj kategoriami szkoleń</p>
+            <a href="/offer-mng/categ-lst" class="btn btn-primary btn-sm">Przejdź</a>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="card text-center p-4">
+            <i class="bi bi-journal-text text-success" style="font-size:2.5rem;"></i>
+            <h5 class="mt-3">Szkolenia</h5>
+            <p class="text-muted small">Zarządzaj szkoleniami</p>
+            <a href="/offer-mng/course-lst" class="btn btn-success btn-sm">Przejdź</a>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="card text-center p-4">
+            <i class="bi bi-plus-circle-fill text-warning" style="font-size:2.5rem;"></i>
+            <h5 class="mt-3">Dodaj kategorię</h5>
+            <p class="text-muted small">Utwórz nową kategorię</p>
+            <a href="/offer-mng/categ-add" class="btn btn-warning btn-sm">Dodaj</a>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="card text-center p-4">
+            <i class="bi bi-plus-square-fill text-info" style="font-size:2.5rem;"></i>
+            <h5 class="mt-3">Dodaj szkolenie</h5>
+            <p class="text-muted small">Utwórz nowe szkolenie</p>
+            <a href="/offer-mng/course-add" class="btn btn-info btn-sm text-white">Dodaj</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% block title %}Formularz rejestracji{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-7">
+      <div class="text-center mb-4">
+        <i class="bi bi-person-plus-fill text-primary" style="font-size:3rem;"></i>
+        <h2 class="fw-bold mt-2">Formularz rejestracji</h2>
+        <p class="text-muted">Wypełnij formularz, aby zapisać się na szkolenie</p>
+      </div>
+      <div class="card shadow-sm">
+        <div class="card-body p-4">
+          <form method="post">
+            {% csrf_token %}
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Szkolenie <span class="text-danger">*</span></label>
+              {{ form.szkolenie }}
+              {% if form.szkolenie.errors %}<div class="text-danger small mt-1">{{ form.szkolenie.errors }}</div>{% endif %}
+            </div>
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Imię <span class="text-danger">*</span></label>
+                {{ form.imie }}
+                {% if form.imie.errors %}<div class="text-danger small mt-1">{{ form.imie.errors }}</div>{% endif %}
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Nazwisko <span class="text-danger">*</span></label>
+                {{ form.nazwisko }}
+                {% if form.nazwisko.errors %}<div class="text-danger small mt-1">{{ form.nazwisko.errors }}</div>{% endif %}
+              </div>
+            </div>
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Telefon <span class="text-danger">*</span></label>
+                {{ form.telefon }}
+                {% if form.telefon.errors %}<div class="text-danger small mt-1">{{ form.telefon.errors }}</div>{% endif %}
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Email <span class="text-danger">*</span></label>
+                {{ form.email }}
+                {% if form.email.errors %}<div class="text-danger small mt-1">{{ form.email.errors }}</div>{% endif %}
+              </div>
+            </div>
+            <div class="mb-4 p-3 bg-light rounded">
+              <div class="form-check">
+                {{ form.zgoda_rodo }}
+                <label class="form-check-label fw-semibold">
+                  Wyrażam zgodę na przetwarzanie moich danych osobowych zgodnie z RODO <span class="text-danger">*</span>
+                </label>
+              </div>
+              {% if form.zgoda_rodo.errors %}<div class="text-danger small mt-1">{{ form.zgoda_rodo.errors }}</div>{% endif %}
+            </div>
+            <button type="submit" class="btn btn-primary w-100 py-2">
+              <i class="bi bi-send me-2"></i>Zarejestruj się
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

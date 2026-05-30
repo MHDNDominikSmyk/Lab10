@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% block title %}Dodaj szkolenie{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-md-3 col-lg-2 sidebar py-3">
+      <nav class="nav flex-column px-2">
+        <a class="nav-link" href="/offer-mng/"><i class="bi bi-house-fill me-2"></i>Panel główny</a>
+        <a class="nav-link" href="/offer-mng/categ-lst"><i class="bi bi-tags-fill me-2"></i>Lista kategorii</a>
+        <a class="nav-link" href="/offer-mng/course-lst"><i class="bi bi-journal-text me-2"></i>Lista szkoleń</a>
+        <hr class="text-muted">
+        <a class="nav-link" href="/offer-mng/categ-add"><i class="bi bi-plus-circle me-2"></i>Dodaj kategorię</a>
+        <a class="nav-link active" href="/offer-mng/course-add"><i class="bi bi-plus-circle-fill me-2"></i>Dodaj szkolenie</a>
+      </nav>
+    </div>
+    <div class="col-md-9 col-lg-10 content-area">
+      <h2 class="mb-4"><i class="bi bi-plus-square-fill me-2"></i>Dodaj szkolenie</h2>
+      <div class="card" style="max-width:700px;">
+        <div class="card-body p-4">
+          <form method="post">
+            {% csrf_token %}
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Tytuł <span class="text-danger">*</span></label>
+              {{ form.tytul }}
+              {% if form.tytul.errors %}<div class="text-danger small">{{ form.tytul.errors }}</div>{% endif %}
+            </div>
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Numer szkolenia <span class="text-danger">*</span></label>
+                {{ form.numer }}
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Kategoria <span class="text-danger">*</span></label>
+                {{ form.kategoria }}
+              </div>
+            </div>
+            <div class="row g-3 mb-3">
+              <div class="col-md-4">
+                <label class="form-label fw-semibold">Cena (zł)</label>
+                {{ form.cena }}
+              </div>
+              <div class="col-md-4">
+                <label class="form-label fw-semibold">Liczba godzin</label>
+                {{ form.liczba_godzin }}
+              </div>
+              <div class="col-md-4">
+                <label class="form-label fw-semibold">Kolejność</label>
+                {{ form.kolejnosc }}
+              </div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Opis</label>
+              {{ form.opis }}
+            </div>
+            <div class="mb-3 form-check">
+              {{ form.publikuj }}
+              <label class="form-check-label fw-semibold">Publikuj</label>
+            </div>
+            <div class="d-flex gap-2">
+              <button type="submit" class="btn btn-primary"><i class="bi bi-save me-1"></i>Zapisz</button>
+              <a href="/offer-mng/course-lst" class="btn btn-outline-secondary">Anuluj</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

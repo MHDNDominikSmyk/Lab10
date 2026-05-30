@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block title %}Dodaj kategorię{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-md-3 col-lg-2 sidebar py-3">
+      <nav class="nav flex-column px-2">
+        <a class="nav-link" href="/offer-mng/"><i class="bi bi-house-fill me-2"></i>Panel główny</a>
+        <a class="nav-link" href="/offer-mng/categ-lst"><i class="bi bi-tags-fill me-2"></i>Lista kategorii</a>
+        <a class="nav-link" href="/offer-mng/course-lst"><i class="bi bi-journal-text me-2"></i>Lista szkoleń</a>
+        <hr class="text-muted">
+        <a class="nav-link active" href="/offer-mng/categ-add"><i class="bi bi-plus-circle me-2"></i>Dodaj kategorię</a>
+        <a class="nav-link" href="/offer-mng/course-add"><i class="bi bi-plus-circle-fill me-2"></i>Dodaj szkolenie</a>
+      </nav>
+    </div>
+    <div class="col-md-9 col-lg-10 content-area">
+      <h2 class="mb-4"><i class="bi bi-plus-circle me-2"></i>Dodaj kategorię</h2>
+      <div class="card" style="max-width:600px;">
+        <div class="card-body p-4">
+          <form method="post">
+            {% csrf_token %}
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Nazwa <span class="text-danger">*</span></label>
+              {{ form.nazwa }}
+              {% if form.nazwa.errors %}<div class="text-danger small">{{ form.nazwa.errors }}</div>{% endif %}
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Kolejność</label>
+              {{ form.kolejnosc }}
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Kategoria nadrzędna</label>
+              {{ form.kategoria_nadrzedna }}
+            </div>
+            <div class="mb-3 form-check">
+              {{ form.publikuj }}
+              <label class="form-check-label fw-semibold">Publikuj</label>
+            </div>
+            <div class="d-flex gap-2">
+              <button type="submit" class="btn btn-primary"><i class="bi bi-save me-1"></i>Zapisz</button>
+              <a href="/offer-mng/categ-lst" class="btn btn-outline-secondary">Anuluj</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

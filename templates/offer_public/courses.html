@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}{{ kategoria.nazwa }} – Szkolenia{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <nav aria-label="breadcrumb" class="mb-4">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="/offer/">Oferta</a></li>
+      <li class="breadcrumb-item active">{{ kategoria.nazwa }}</li>
+    </ol>
+  </nav>
+
+  <h2 class="fw-bold mb-4"><i class="bi bi-tag-fill me-2 text-primary"></i>{{ kategoria.nazwa }}</h2>
+
+  {% if szkolenia %}
+  <div class="row g-4">
+    {% for s in szkolenia %}
+    <div class="col-md-6 col-lg-4">
+      <div class="card h-100">
+        <div class="card-body">
+          <span class="badge bg-primary mb-2">{{ s.numer }}</span>
+          <h5 class="card-title">{{ s.tytul }}</h5>
+          <p class="card-text text-muted small">{{ s.opis|truncatewords:20 }}</p>
+        </div>
+        <div class="card-footer d-flex justify-content-between align-items-center">
+          <div>
+            <span class="fw-bold text-success">{{ s.cena }} zł</span>
+            <span class="text-muted ms-2 small"><i class="bi bi-clock me-1"></i>{{ s.liczba_godzin }}h</span>
+          </div>
+          <a href="/offer/{{ kategoria.id }}/{{ s.id }}/" class="btn btn-primary btn-sm">Szczegóły</a>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="alert alert-info">Brak szkoleń w tej kategorii.</div>
+  {% endif %}
+</div>
+{% endblock %}

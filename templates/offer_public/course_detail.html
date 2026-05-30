@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}{{ szkolenie.tytul }}{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <nav aria-label="breadcrumb" class="mb-4">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="/offer/">Oferta</a></li>
+      <li class="breadcrumb-item"><a href="/offer/{{ kategoria.id }}/">{{ kategoria.nazwa }}</a></li>
+      <li class="breadcrumb-item active">{{ szkolenie.tytul }}</li>
+    </ol>
+  </nav>
+
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <div class="card">
+        <div class="card-body p-4">
+          <span class="badge bg-secondary mb-2">{{ szkolenie.numer }}</span>
+          <h2 class="fw-bold mb-3">{{ szkolenie.tytul }}</h2>
+          <p class="lead">{{ szkolenie.opis }}</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="card">
+        <div class="card-body p-4">
+          <h5 class="fw-bold mb-3">Informacje o szkoleniu</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2"><i class="bi bi-tag-fill text-primary me-2"></i><strong>Kategoria:</strong> {{ kategoria.nazwa }}</li>
+            <li class="mb-2"><i class="bi bi-clock-fill text-info me-2"></i><strong>Czas trwania:</strong> {{ szkolenie.liczba_godzin }} godzin</li>
+            <li class="mb-2"><i class="bi bi-cash-stack text-success me-2"></i><strong>Cena:</strong> {{ szkolenie.cena }} zł</li>
+            <li class="mb-2"><i class="bi bi-sort-numeric-up me-2"></i><strong>Nr szkolenia:</strong> {{ szkolenie.numer }}</li>
+          </ul>
+          <hr>
+          <a href="/register?szkolenie={{ szkolenie.id }}" class="btn btn-primary w-100">
+            <i class="bi bi-pencil-square me-2"></i>Zapisz się
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
